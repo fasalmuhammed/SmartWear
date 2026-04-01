@@ -1,0 +1,50 @@
+.wardrobe-view { display: flex; flex-direction: column; gap: 20px; }
+
+.wardrobe-toolbar { display: flex; align-items: center; gap: 12px; }
+
+.search-wrap {
+  flex: 1; max-width: 320px; position: relative;
+  display: flex; align-items: center;
+}
+.search-icon { position: absolute; left: 12px; font-size: 14px; pointer-events: none; }
+.search-input {
+  width: 100%; padding: 10px 14px 10px 36px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text);
+  font-family: var(--font-body); font-size: 14px;
+  outline: none; transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--text3); }
+
+.cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.cat-tab {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 20px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text2); font-family: var(--font-body); font-size: 13px;
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.cat-tab:hover { border-color: var(--border-hover); color: var(--text); }
+.cat-tab.active { background: var(--accent-dim); border-color: rgba(201,169,110,0.4); color: var(--accent); font-weight: 500; }
+.cat-tab-icon { font-size: 14px; }
+.cat-count {
+  background: var(--surface2); color: var(--text3);
+  border-radius: 10px; padding: 1px 7px; font-size: 11px; font-weight: 500;
+}
+.cat-tab.active .cat-count { background: rgba(201,169,110,0.2); color: var(--accent); }
+
+.clothing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.wardrobe-empty {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; min-height: 260px; gap: 8px; text-align: center;
+}
+.empty-icon { font-size: 44px; margin-bottom: 6px; }
+.empty-title { font-size: 16px; font-weight: 500; }
+.empty-sub { color: var(--text2); font-size: 14px; }

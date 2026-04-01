@@ -1,0 +1,28 @@
+.outfit-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 20px;
+  display: flex; flex-direction: column; gap: 14px; transition: border-color 0.2s;
+}
+.outfit-card:hover { border-color: var(--border-hover); }
+.outfit-header { display: flex; flex-direction: column; gap: 8px; }
+.outfit-name { font-family: var(--font-display); font-size: 16px; font-weight: 500; }
+.outfit-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+.outfit-items-list { display: flex; flex-direction: column; gap: 6px; }
+.outfit-item-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 10px; background: var(--surface2); border-radius: 8px;
+}
+.outfit-item-thumb { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+.outfit-item-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.outfit-item-name { flex: 1; font-size: 13px; }
+.outfit-item-meta { display: flex; gap: 6px; font-size: 11px; color: var(--text3); }
+.outfit-empty-items { font-size: 13px; color: var(--text3); font-style: italic; padding: 4px 0; }
+.outfit-notes {
+  font-size: 13px; color: var(--text2); font-style: italic;
+  border-left: 2px solid var(--accent-dim); padding-left: 10px; line-height: 1.5;
+}
+.outfit-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 4px; border-top: 1px solid var(--border);
+}
+.outfit-date { font-size: 12px; color: var(--text3); }

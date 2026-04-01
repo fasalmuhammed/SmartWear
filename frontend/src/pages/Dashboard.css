@@ -1,0 +1,9 @@
+.dashboard { display: flex; min-height: 100vh; }
+.dashboard-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.dashboard-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 32px 36px 24px; border-bottom: 1px solid var(--border); gap: 24px;
+}
+.dashboard-title { font-family: var(--font-display); font-size: 28px; font-weight: 500; margin-bottom: 4px; }
+.dashboard-sub { color: var(--text2); font-size: 14px; }
+.dashboard-content { flex: 1; padding: 28px 36px; overflow-y: auto; }

@@ -1,0 +1,15 @@
+.outfits-view { display: flex; flex-direction: column; gap: 20px; }
+.outfits-toolbar { display: flex; align-items: center; justify-content: space-between; }
+.outfits-count { color: var(--text2); font-size: 14px; display: flex; align-items: center; gap: 10px; }
+.ai-count-badge {
+  background: rgba(124,87,255,0.15); color: #a88bff;
+  border: 1px solid rgba(124,87,255,0.3); border-radius: 12px; padding: 2px 10px; font-size: 12px;
+}
+.outfits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.outfits-empty {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; min-height: 280px; gap: 8px; text-align: center;
+}
+.outfits-empty .empty-icon { font-size: 44px; margin-bottom: 6px; }
+.outfits-empty .empty-title { font-size: 16px; font-weight: 500; }
+.outfits-empty .empty-sub { color: var(--text2); font-size: 14px; }

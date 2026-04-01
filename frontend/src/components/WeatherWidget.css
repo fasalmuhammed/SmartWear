@@ -1,0 +1,8 @@
+.weather-widget {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px 16px; flex-shrink: 0;
+}
+.weather-icon { width: 36px; height: 36px; filter: drop-shadow(0 0 6px rgba(201,169,110,0.3)); }
+.weather-temp { font-family: var(--font-display); font-size: 20px; font-weight: 500; line-height: 1; }
+.weather-detail { font-size: 12px; color: var(--text2); margin-top: 2px; }
