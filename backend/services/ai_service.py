@@ -1,7 +1,8 @@
 import os, json, httpx
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent"
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODEL = "llama-3.3-70b-versatile"
 
 async def chat_with_stylist(
     user_message: str,
@@ -39,26 +40,31 @@ OUTFIT_JSON:{{"outfit_name":"name here","item_ids":[1,2,3],"style_tip":"one prac
 
 If you are just chatting or asking a question and NOT suggesting an outfit, do NOT include OUTFIT_JSON."""
 
-    contents = []
+    # Build messages array for Groq (OpenAI format)
+    messages = [{"role": "system", "content": system_prompt}]
     for h in conversation_history:
-        role = "user" if h["role"] == "user" else "model"
-        contents.append({"role": role, "parts": [{"text": h["content"]}]})
-    contents.append({"role": "user", "parts": [{"text": user_message}]})
+        role = "user" if h["role"] == "user" else "assistant"
+        messages.append({"role": role, "content": h["content"]})
+    messages.append({"role": "user", "content": user_message})
 
     payload = {
-        "system_instruction": {"parts": [{"text": system_prompt}]},
-        "contents": contents,
-        "generationConfig": {"temperature": 0.7, "maxOutputTokens": 600}
+        "model": GROQ_MODEL,
+        "messages": messages,
+        "temperature": 0.7,
+        "max_tokens": 600,
     }
 
-    url = f"{GEMINI_URL}?key={GEMINI_API_KEY}"
+    headers = {
+        "Authorization": f"Bearer {GROQ_API_KEY}",
+        "Content-Type": "application/json"
+    }
 
     async with httpx.AsyncClient(timeout=30.0) as client:
-        resp = await client.post(url, headers={"Content-Type": "application/json"}, json=payload)
+        resp = await client.post(GROQ_URL, headers=headers, json=payload)
         resp.raise_for_status()
         data = resp.json()
 
-    full_reply = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    full_reply = data["choices"][0]["message"]["content"].strip()
 
     outfit_data = None
     reply_text = full_reply
@@ -76,5 +82,5 @@ If you are just chatting or asking a question and NOT suggesting an outfit, do N
         "outfit_name": outfit_data.get("outfit_name") if outfit_data else None,
         "item_ids": outfit_data.get("item_ids") if outfit_data else None,
         "style_tip": outfit_data.get("style_tip") if outfit_data else None,
-        "assistant_message": {"role": "model", "content": full_reply}
+        "assistant_message": {"role": "assistant", "content": full_reply}
     }
