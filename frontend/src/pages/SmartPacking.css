@@ -1,0 +1,252 @@
+.packing-container {
+  padding: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.packing-header h1 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.packing-controls {
+  display: flex;
+  gap: 20px;
+  background: var(--surface);
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  align-items: flex-end;
+  margin-bottom: 30px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.input-group label {
+  font-size: 12px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input-group input, .input-group select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px;
+  border-radius: 8px;
+  outline: none;
+}
+
+.plan-btn {
+  background: var(--accent);
+  color: #0f0f13;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.plan-btn:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+.forecast-banner {
+  background: linear-gradient(135deg, rgba(168, 139, 255, 0.1), rgba(201, 169, 110, 0.05));
+  border: 1px solid rgba(168, 139, 255, 0.2);
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 30px;
+}
+
+.forecast-grid {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.forecast-item {
+  flex: 1;
+  background: var(--surface);
+  padding: 15px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid var(--border);
+}
+
+.f-date { font-size: 11px; color: var(--text3); }
+.f-temp { font-size: 20px; font-weight: 700; color: var(--accent); margin: 5px 0; }
+.f-cond { font-size: 12px; color: var(--text2); }
+
+.packing-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+}
+
+.day-card {
+  display: flex;
+  gap: 20px;
+  background: var(--surface);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 15px;
+}
+
+.day-number {
+  background: var(--surface2);
+  color: var(--accent);
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  height: fit-content;
+}
+
+.day-items {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.day-items img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.capsule-summary {
+  background: var(--surface);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  height: fit-content;
+}
+
+.checklist {
+  list-style: none;
+  margin: 20px 0;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+}
+
+.status-bar {
+  height: 6px;
+  background: var(--surface2);
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+
+.status-bar .fill {
+  height: 100%;
+  background: var(--success);
+  border-radius: 3px;
+}
+
+.status-bar .fill.overflow {
+  background: var(--accent);
+}
+
+.packing-marketplace {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.packing-marketplace h4 {
+  margin: 0 0 6px;
+  color: var(--text);
+}
+
+.packing-marketplace-sub {
+  margin: 0 0 14px;
+  color: var(--text2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.packing-marketplace-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.packing-market-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.packing-market-item-name {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.packing-market-item-reason {
+  color: var(--text3);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.packing-market-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.packing-shop-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.packing-shop-link.amzn {
+  background: #f7ca72;
+  color: #101014;
+}
+
+.packing-shop-link.fkrt {
+  background: #5ba7ff;
+  color: #101014;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

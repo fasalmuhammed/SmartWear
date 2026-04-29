@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from database import get_db
 from models import User
-from schemas import UserCreate, UserLogin, Token, UserOut
+from schemas import UserCreate, UserLogin, Token, UserOut, UserProfileUpdate
 import bcrypt, jwt, os
 from datetime import datetime, timedelta
 
@@ -36,11 +36,8 @@ def get_current_user(token: str, db: Session = Depends(get_db)) -> User:
 def register(data: UserCreate, db: Session = Depends(get_db)):
     if db.query(User).filter(User.email == data.email).first():
         raise HTTPException(status_code=400, detail="Email already registered")
-    user = User(
-        name=data.name, email=data.email,
-        hashed_password=hash_password(data.password),
-        location=data.location
-    )
+    user = User(name=data.name, email=data.email,
+                hashed_password=hash_password(data.password), location=data.location)
     db.add(user); db.commit(); db.refresh(user)
     return Token(access_token=create_token(user.id), user=UserOut.from_orm(user))
 
@@ -54,3 +51,14 @@ def login(data: UserLogin, db: Session = Depends(get_db)):
 @router.get("/me", response_model=UserOut)
 def me(token: str, db: Session = Depends(get_db)):
     return get_current_user(token, db)
+
+@router.put("/profile", response_model=UserOut)
+def update_profile(token: str, data: UserProfileUpdate, db: Session = Depends(get_db)):
+    user = get_current_user(token, db)
+    if data.name is not None: user.name = data.name
+    if data.location is not None: user.location = data.location
+    if data.gender is not None: user.gender = data.gender
+    if data.skin_tone is not None: user.skin_tone = data.skin_tone
+    if data.body_type is not None: user.body_type = data.body_type
+    db.commit(); db.refresh(user)
+    return user

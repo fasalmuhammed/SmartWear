@@ -21,6 +21,7 @@ export const apiAddItem = (token, data) => req("POST", "/wardrobe/items", data, 
 export const apiUpdateItem = (token, id, data) => req("PUT", `/wardrobe/items/${id}`, data, token);
 export const apiDeleteItem = (token, id) => req("DELETE", `/wardrobe/items/${id}`, null, token);
 export const apiToggleFavorite = (token, id) => req("PATCH", `/wardrobe/items/${id}/favorite`, null, token);
+export const apiToggleLaundry = (token, id) => req("PATCH", `/wardrobe/items/${id}/laundry`, null, token);
 export const apiGetCategories = () => req("GET", "/wardrobe/categories");
 
 export const apiUploadImage = async (token, file) => {
@@ -40,5 +41,9 @@ export const apiAIChat = (token, message, weatherTemp, weatherCondition, history
     message, weather_temp: weatherTemp || null,
     weather_condition: weatherCondition || null, history
   }, token);
+
+// --- NEW: SMART PACKING API FUNCTION ---
+export const apiPackMyBag = (token, destination, days) => 
+  req("POST", "/outfits/pack-my-bag", { destination, days: parseInt(days) }, token);
 
 export const apiGetWeather = (city) => req("GET", `/weather/${encodeURIComponent(city)}`);

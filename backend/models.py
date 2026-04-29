@@ -5,10 +5,13 @@ from database import Base
 import enum
 
 class SeasonEnum(str, enum.Enum):
-    spring = "spring"; summer = "summer"; autumn = "autumn"; winter = "winter"; all = "all"
+    spring="spring"; summer="summer"; autumn="autumn"; winter="winter"; all="all"
 
 class OccasionEnum(str, enum.Enum):
-    casual = "casual"; formal = "formal"; sport = "sport"; party = "party"; work = "work"
+    casual="casual"; formal="formal"; sport="sport"; party="party"; work="work"
+
+class GenderEnum(str, enum.Enum):
+    male="male"; female="female"; neutral="neutral"
 
 class User(Base):
     __tablename__ = "users"
@@ -17,6 +20,9 @@ class User(Base):
     email = Column(String(255), unique=True, index=True, nullable=False)
     hashed_password = Column(String(255), nullable=False)
     location = Column(String(100))
+    gender = Column(Enum(GenderEnum), default=GenderEnum.neutral)
+    skin_tone = Column(String(20), default="medium")
+    body_type = Column(String(20), default="average")
     created_at = Column(TIMESTAMP, server_default=func.now())
     clothing_items = relationship("ClothingItem", back_populates="user", cascade="all, delete")
     outfits = relationship("Outfit", back_populates="user", cascade="all, delete")
@@ -35,12 +41,14 @@ class ClothingItem(Base):
     category_id = Column(Integer, ForeignKey("categories.id"), nullable=False)
     color = Column(String(50))
     fabric = Column(String(100))
+    style = Column(String(50), default="regular")   # Task 1 - clothing style
     brand = Column(String(100))
     season = Column(Enum(SeasonEnum), default=SeasonEnum.all)
     occasion = Column(Enum(OccasionEnum), default=OccasionEnum.casual)
     image_url = Column(Text)
     notes = Column(Text)
     is_favorite = Column(Boolean, default=False)
+    in_laundry = Column(Boolean, default=False)     # Task 3 - laundry basket
     created_at = Column(TIMESTAMP, server_default=func.now())
     user = relationship("User", back_populates="clothing_items")
     category = relationship("Category")

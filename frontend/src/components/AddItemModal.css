@@ -1,11 +1,10 @@
 .add-modal {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius-lg); padding: 32px;
-  width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+  width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
 }
 .add-modal-title { font-family: var(--font-display); font-size: 22px; font-weight: 500; margin-bottom: 24px; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
 .photo-upload-area {
   position: relative; border: 2px dashed var(--border); border-radius: 10px;
   min-height: 120px; display: flex; align-items: center; justify-content: center;
@@ -22,13 +21,8 @@
   display: flex; align-items: center; justify-content: center;
   font-size: 13px; color: var(--accent); font-weight: 500;
 }
-
 .fav-field { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
 .fav-field input { width: auto; }
 .fav-field label { font-size: 14px; color: var(--text2); cursor: pointer; }
-
-.modal-error {
-  background: rgba(224,85,85,0.1); border: 1px solid rgba(224,85,85,0.3);
-  color: #e88; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 12px;
-}
+.modal-error { background: rgba(224,85,85,0.1); border: 1px solid rgba(224,85,85,0.3); color: #e88; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 12px; }
 .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }

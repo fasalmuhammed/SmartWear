@@ -16,3 +16,6 @@ Thumbs.db
 
 # Uploads (optional - if you don't want images in repo)
 backend/uploads/
+
+# Local database
+backend/*.db

@@ -23,7 +23,7 @@ async def upload_image(token: str, file: UploadFile = File(...), db: Session = D
     require_auth(token, db)
     ext = os.path.splitext(file.filename)[1].lower()
     if ext not in [".jpg", ".jpeg", ".png", ".webp", ".gif"]:
-        raise HTTPException(status_code=400, detail="Only image files allowed (jpg, png, webp)")
+        raise HTTPException(status_code=400, detail="Only image files allowed")
     filename = f"{uuid.uuid4()}{ext}"
     filepath = os.path.join(UPLOAD_DIR, filename)
     with open(filepath, "wb") as f:
@@ -31,11 +31,17 @@ async def upload_image(token: str, file: UploadFile = File(...), db: Session = D
     return {"url": f"http://localhost:8000/uploads/{filename}"}
 
 @router.get("/items", response_model=List[ClothingItemOut])
-def get_items(token: str, category_id: Optional[int] = None, db: Session = Depends(get_db)):
+def get_items(token: str, category_id: Optional[int] = None,
+              show_laundry: Optional[bool] = None, db: Session = Depends(get_db)):
     user = require_auth(token, db)
     query = db.query(ClothingItem).filter(ClothingItem.user_id == user.id)
     if category_id:
         query = query.filter(ClothingItem.category_id == category_id)
+    # show_laundry=True → only laundry, show_laundry=False → only clean, None → all
+    if show_laundry is True:
+        query = query.filter(ClothingItem.in_laundry == True)
+    elif show_laundry is False:
+        query = query.filter(ClothingItem.in_laundry == False)
     return query.all()
 
 @router.post("/items", response_model=ClothingItemOut)
@@ -48,7 +54,8 @@ def add_item(token: str, data: ClothingItemCreate, db: Session = Depends(get_db)
 @router.put("/items/{item_id}", response_model=ClothingItemOut)
 def update_item(token: str, item_id: int, data: ClothingItemUpdate, db: Session = Depends(get_db)):
     user = require_auth(token, db)
-    item = db.query(ClothingItem).filter(ClothingItem.id == item_id, ClothingItem.user_id == user.id).first()
+    item = db.query(ClothingItem).filter(ClothingItem.id == item_id,
+                                          ClothingItem.user_id == user.id).first()
     if not item:
         raise HTTPException(status_code=404, detail="Item not found")
     for key, val in data.dict().items():
@@ -59,7 +66,8 @@ def update_item(token: str, item_id: int, data: ClothingItemUpdate, db: Session 
 @router.delete("/items/{item_id}")
 def delete_item(token: str, item_id: int, db: Session = Depends(get_db)):
     user = require_auth(token, db)
-    item = db.query(ClothingItem).filter(ClothingItem.id == item_id, ClothingItem.user_id == user.id).first()
+    item = db.query(ClothingItem).filter(ClothingItem.id == item_id,
+                                          ClothingItem.user_id == user.id).first()
     if not item:
         raise HTTPException(status_code=404, detail="Item not found")
     db.delete(item); db.commit()
@@ -68,9 +76,22 @@ def delete_item(token: str, item_id: int, db: Session = Depends(get_db)):
 @router.patch("/items/{item_id}/favorite")
 def toggle_favorite(token: str, item_id: int, db: Session = Depends(get_db)):
     user = require_auth(token, db)
-    item = db.query(ClothingItem).filter(ClothingItem.id == item_id, ClothingItem.user_id == user.id).first()
+    item = db.query(ClothingItem).filter(ClothingItem.id == item_id,
+                                          ClothingItem.user_id == user.id).first()
     if not item:
         raise HTTPException(status_code=404, detail="Item not found")
     item.is_favorite = not item.is_favorite
     db.commit()
     return {"is_favorite": item.is_favorite}
+
+# Task 3 — Toggle laundry
+@router.patch("/items/{item_id}/laundry")
+def toggle_laundry(token: str, item_id: int, db: Session = Depends(get_db)):
+    user = require_auth(token, db)
+    item = db.query(ClothingItem).filter(ClothingItem.id == item_id,
+                                          ClothingItem.user_id == user.id).first()
+    if not item:
+        raise HTTPException(status_code=404, detail="Item not found")
+    item.in_laundry = not item.in_laundry
+    db.commit()
+    return {"in_laundry": item.in_laundry}

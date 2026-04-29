@@ -1,0 +1,16 @@
+.avatar-container { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+.avatar-frame {
+  width: 190px; height: 300px;
+  background: linear-gradient(180deg, #1e1e2a 0%, #16161f 100%);
+  border: 1px solid var(--border); border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; transition: border-color 0.4s, box-shadow 0.4s;
+}
+.avatar-frame.has-outfit { border-color: rgba(201,169,110,0.4); box-shadow: 0 0 24px rgba(201,169,110,0.08); }
+.avatar-svg { width: 160px; height: 256px; transition: all 0.5s ease; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
+.avatar-outfit-info { width: 100%; text-align: center; }
+.avatar-outfit-name { font-family: var(--font-display); font-size: 14px; font-weight: 500; color: var(--accent); margin-bottom: 8px; }
+.avatar-item-chips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+.avatar-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 12px; border: 1px solid var(--border); font-size: 11px; color: var(--text2); background: var(--surface2); }
+.chip-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.2); }
+.avatar-empty-label { font-size: 11px; color: var(--text3); text-align: center; max-width: 160px; line-height: 1.5; font-style: italic; }

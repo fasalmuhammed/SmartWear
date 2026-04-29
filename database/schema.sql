@@ -1,6 +1,7 @@
 CREATE DATABASE IF NOT EXISTS WARDROBE CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE WARDROBE;
 
+
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -73,6 +74,7 @@ CREATE TABLE IF NOT EXISTS outfit_logs (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (outfit_id) REFERENCES outfits(id) ON DELETE CASCADE
 );
+
 
 -- Only run if upgrading from old schema:
 -- ALTER TABLE clothing_items ADD COLUMN IF NOT EXISTS fabric VARCHAR(100) AFTER color;
